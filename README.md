@@ -54,6 +54,10 @@ lake exe cache get
 lake build
 ```
 
+### License
+
+Apache License 2.0, see [`LICENSE`](LICENSE).
+
 ### Authorship and AI disclosure
 
 Project by David Ihle. The proof was found and formalized with substantial help from an AI system (Claude, Anthropic), working through Claude Code with subagents; the human contribution was choosing the problem and directing the work. Lean guarantees that the proof matches the formal statement. That the formal statement faithfully expresses the OEIS conjecture has so far been checked only by us, not by an independent reviewer. A search on 10 December 2026 found no earlier proof; the dimer literature was not searched in full text.
