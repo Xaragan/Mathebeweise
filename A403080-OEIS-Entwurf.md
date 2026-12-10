@@ -6,7 +6,7 @@ Stand: 10.12.2026. Noch nichts davon ist abgeschickt.
 
 - Laut unserer Recherche (Sekundärquelle, von mir nicht am Original geprüft) nimmt OEIS keine KI-generierten Einreichungen an. Lies vor dem Einreichen die aktuelle Regel im OEIS-Wiki nach und formuliere den Text in deinen eigenen Worten. Die Texte unten sind eine inhaltliche Vorlage, kein fertiger Beitrag.
 - Die KI-Hilfe gehört offen in den Text.
-- `<REPO-URL>` ersetzt du durch die Adresse des öffentlichen Repositorys, sobald es eines gibt.
+- Das öffentliche Repository liegt unter https://github.com/Xaragan/Mathebeweise.
 
 ## Weg A: den Autor anschreiben (empfohlen)
 
@@ -30,7 +30,7 @@ Inhaltliche Vorlage für die FORMULA-Zeile:
 
 Inhaltliche Vorlage für einen LINKS-Eintrag:
 
-> [Name], Lean 4 proof of the formula for T(n,n*(n-1)), `<REPO-URL>`
+> [Name], Lean 4 proof of the formula for T(n,n*(n-1)), https://github.com/Xaragan/Mathebeweise
 
 ## Beweisidee in drei Sätzen (für beide Wege)
 
@@ -40,6 +40,5 @@ Inhaltliche Vorlage für einen LINKS-Eintrag:
 
 ## Was vor dem Abschicken noch fehlt
 
-- Ein öffentliches Repository (zum Beispiel auf GitHub). Bisher liegt alles nur lokal.
 - Eine Lizenz für das Repository, falls andere den Code weiterverwenden dürfen sollen (bei Lean-Projekten üblich: Apache-2.0).
 - Deine Entscheidung, unter welchem Namen du auftrittst.
