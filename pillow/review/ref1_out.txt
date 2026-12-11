@@ -1,0 +1,13 @@
+1 cells 4 tilings 2 A112833 ok | Thm1 exact: True maxerr 4.2e-81 | maxvert 2 2omega 2
+2 cells 8 tilings 5 A112833 ok | Thm1 exact: True maxerr 1.3e-80 | maxvert 4 2omega 4
+3 cells 16 tilings 20 A112833 ok | Thm1 exact: True maxerr 8.4e-81 | maxvert 6 2omega 6
+4 cells 24 tilings 117 A112833 ok | Thm1 exact: True maxerr 2.7e-79 | maxvert 10 2omega 10
+5 cells 36 tilings 1024 A112833 ok | Thm1 exact: True maxerr 0.0e+00 | maxvert 14 2omega 14
+6 cells 48 tilings 13357 A112833 ok | Thm1 exact: True maxerr 2.2e-77 | maxvert 18 2omega 18
+7 cells 64 tilings 259920 A112833 ok | Thm1 exact: True maxerr 1.1e-75 | maxvert 24 2omega 24
+8 cells 80 tilings 7539421 A112833 ok | Thm1 exact: True maxerr 3.1e-74 | maxvert 30 2omega 30
+9 cells 100 tilings 326177280 A112833 ok | Thm1 exact: True maxerr 5.7e-73 | maxvert 36 2omega 36
+10 cells 120 tilings 21040987113 A112833 ok | Thm1 exact: True maxerr 3.2e-71 | maxvert 44 2omega 44
+11 cells 144 tilings 2024032315968 A112833 ok | Thm1 exact: True maxerr 3.5e-69 | maxvert 52 2omega 52
+12 cells 168 tilings 290333133984905 A112833 ok | Thm1 exact: True maxerr 1.6e-66 | maxvert 60 2omega 60
+13 cells 196 tilings 62102074862600192 A112833 ok | Thm1 exact: True maxerr 3.8e-65 | maxvert 70 2omega 70

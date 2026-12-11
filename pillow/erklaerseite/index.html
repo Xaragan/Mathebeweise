@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Aztec-Pillow-Rätsel</title>
+<meta name="claude:search" content="Anschauliche Erklärung der Aztec-Pillow-Vermutung von James Propp über Domino-Belegungen einer kissenförmigen Fläche. Man stellt die Größe des Kissens ein, mischt zufällige Belegungen, sieht alle Belegungen kleiner Kissen und eine Tabelle, in der jede Anzahl als Quadratzahl mal kleine Zahl zerfällt. Auf Deutsch, ohne Formeln, für Laien.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: eine Lesespalte, Abbildungen duerfen etwas breiter werden. Farben vom Dominostein: zwei Steinfarben auf kuehlem Papier. */
+:root{
+  --paper:#eef1f4; --card:#ffffff; --ink:#152233; --muted:#55657a; --line:#c9d2dc;
+  --h1:#e0962a; --h2:#f0b95c; --v1:#1f7a86; --v2:#4aa6b0; --cell:#dde3ea; --accent:#b4641a;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#111a24; --card:#1a2633; --ink:#e8edf2; --muted:#9aa9ba; --line:#33475a;
+    --h1:#d98e26; --h2:#b87416; --v1:#2f9aa6; --v2:#1f747e; --cell:#26384a; --accent:#f0b95c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#111a24; --card:#1a2633; --ink:#e8edf2; --muted:#9aa9ba; --line:#33475a;
+  --h1:#d98e26; --h2:#b87416; --v1:#2f9aa6; --v2:#1f747e; --cell:#26384a; --accent:#f0b95c;
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px;display:flex;flex-direction:column;gap:44px}
+h1{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:65ch}
+.lead{font-size:1.15rem;color:var(--muted)}
+section{display:flex;flex-direction:column}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:8px;display:flex;flex-direction:column;gap:14px}
+.fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.cap{font-size:.9rem;color:var(--muted);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.pair{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+button{font:600 .95rem var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+label{font-weight:600}
+.big{font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.big b{color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+td.sq{color:var(--accent);font-weight:600}
+ul{margin:0 0 12px;padding-left:1.2em;max-width:65ch}
+li{margin-bottom:6px}
+.note{border-left:4px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Das Aztec-Pillow-Rätsel</h1>
+  <p class="lead">Man legt Dominosteine auf eine kissenförmige Fläche und zählt, auf wie viele Arten das geht. Die Ergebnisse folgen einem Muster, das seit 1999 niemand erklären kann.</p>
+</header>
+
+<section>
+  <h2>Worum es geht: Flächen mit Dominosteinen belegen</h2>
+  <p>Ein Dominostein bedeckt genau zwei benachbarte Kästchen. Eine Belegung ist gelungen, wenn jedes Kästchen der Fläche bedeckt ist und kein Stein übersteht oder einen anderen überlappt.</p>
+  <p>Schon ein Quadrat aus vier Kästchen lässt sich auf zwei Arten belegen: beide Steine liegend oder beide stehend.</p>
+  <div class="fig">
+    <div class="pair" id="twobytwo"></div>
+    <p class="cap">Die zwei Belegungen des 2×2-Quadrats. Liegende Steine sind orange, stehende blaugrün.</p>
+  </div>
+  <p>Die Frage der Mathematiker lautet immer gleich: Wie viele Belegungen hat eine Fläche? Für ein Schachbrett sind es 12.988.816. Diese Zahl ist eine Quadratzahl, nämlich 3604 × 3604. Solche Auffälligkeiten sind kein Zufall, sie verraten etwas über den Aufbau der Fläche.</p>
+</section>
+
+<section>
+  <h2>Das Kissen</h2>
+  <p>Das Aztec Pillow ist eine Fläche mit treppenförmigem Rand. In der Mitte liegen zwei lange Reihen. Jede Reihe weiter außen ist um vier Kästchen kürzer: An einer Seite fehlen drei, an der anderen eins. Dadurch wirkt das Kissen schief, sieht aber gleich aus, wenn man es auf den Kopf dreht.</p>
+  <div class="fig">
+    <div class="row">
+      <label for="size">Größe <span id="sizeval">6</span></label>
+      <input type="range" id="size" min="1" max="10" value="6">
+      <button id="shuffle" type="button">Neu mischen</button>
+      <button id="toggle" type="button" aria-pressed="true">Steine zeigen</button>
+    </div>
+    <div id="main"></div>
+    <p class="big" id="mainline"></p>
+    <p class="cap">Gezeigt wird jeweils eine zufällig gemischte Belegung. Die Größe ist die halbe Länge der beiden Mittelreihen.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Alle Belegungen kleiner Kissen</h2>
+  <p>Bei kleinen Kissen kann man alle Belegungen nebeneinanderlegen und abzählen.</p>
+  <div class="fig">
+    <div class="row" id="allbtns" role="group" aria-label="Größe wählen"></div>
+    <div class="gallery" id="gallery"></div>
+    <p class="cap" id="allcap"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Das Muster in den Zahlen</h2>
+  <p>Zählt man die Belegungen für wachsende Kissen, werden die Zahlen schnell riesig. Jede von ihnen zerfällt aber in eine <b>Quadratzahl</b> mal eine <b>kleine Zahl</b>.</p>
+  <div class="fig">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Größe</th><th>Belegungen</th><th>Quadratzahl</th><th>kleine Zahl</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="cap">Alle Anzahlen haben wir durch direktes Zählen am Computer und zusätzlich mit der neuen Formel berechnet; beide Wege stimmen mit der Zahlendatenbank OEIS (Folge A112833) überein.</p>
+  </div>
+  <p>Die kleinen Zahlen 1, 2, 5, 5, 13, 16, 37, 45, 109, 130 … sind dabei nicht beliebig. Jede ergibt sich nach einer festen Regel aus früheren:</p>
+  <p class="note">zweimal die Zahl zwei Plätze davor, plus zweimal die vier Plätze davor, plus zweimal die sechs Plätze davor, minus die acht Plätze davor.<br>Beispiel: 109 = 2·37 + 2·13 + 2·5 − 1.</p>
+</section>
+
+<section>
+  <h2>Die Vermutung</h2>
+  <p>Der amerikanische Mathematiker James Propp hat dieses Muster 1999 in einer Liste offener Probleme veröffentlicht. In heutiger Form lautet die Behauptung:</p>
+  <p class="note">Für jedes Kissen, egal wie groß, ist die Anzahl der Belegungen geteilt durch die passende kleine Zahl eine Quadratzahl.</p>
+  <p>Der Computer bestätigt das für jede Größe, die man ausprobiert. Ein Beweis muss aber für alle unendlich vielen Größen auf einmal gelten, und den gibt es bisher nicht.</p>
+  <ul>
+    <li><b>Was bekannt ist:</b> Christopher Hanusa hat 2005 eine Rechenformel gefunden, mit der sich die Anzahlen schnell bestimmen lassen. Warum dabei Quadratzahlen herauskommen, erklärt sie nicht.</li>
+    <li><b>Ein zweites Rätsel:</b> Forest Tong hat 2014 beobachtet, dass die Anzahl eines kleinen Kissens oft die eines größeren ohne Rest teilt. Auch das ist unbewiesen.</li>
+    <li><b>Woher Quadratzahlen kommen können:</b> Das Kissen sieht um 180° gedreht gleich aus. Bei symmetrischen Flächen zerfällt die Zählung oft in zwei gleich große Hälften, und zwei gleiche Faktoren ergeben eine Quadratzahl. Beim Kissen passt das fast, aber eben nur fast: Die kleine Zahl bleibt übrig.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Was wir gefunden haben</h2>
+  <p>Stand 11.12.2026: Es gibt jetzt eine Formel für die Anzahl der Belegungen jedes Kissens und einen aufgeschriebenen Beweis dafür. Aus der Formel folgt Propps Vermutung.</p>
+  <p class="note">Man nimmt einen Ring mit n + 3 Plätzen und betrachtet alle Dreiecke, deren Ecken auf drei verschiedenen Plätzen liegen. Dreiecke, die durch Drehen des Rings ineinander übergehen, zählen als eines. Jedes Dreieck liefert eine Zahl, und das Produkt all dieser Zahlen ist die Anzahl der Belegungen.</p>
+  <ul>
+    <li><b>Woher die Quadratzahl kommt:</b> Ein Dreieck und sein Spiegelbild liefern dieselbe Zahl. Im Produkt taucht sie deshalb zweimal auf.</li>
+    <li><b>Woher die kleine Zahl kommt:</b> Manche Dreiecke sind ihr eigenes Spiegelbild (zwei gleich lange Seiten). Ihre Zahlen stehen nur einmal im Produkt und ergeben zusammen die kleine Zahl.</li>
+    <li><b>Was noch folgt:</b> Tongs Beobachtung zur Teilbarkeit, und eine feinere Zählung, die angibt, wie viele Belegungen genau eine bestimmte Zahl stehender Steine haben.</li>
+  </ul>
+  <p>Beispiel Größe 4: Der Ring hat 7 Plätze und 5 Dreiecke. Drei davon sind spiegelsymmetrisch und ergeben zusammen 13. Die beiden anderen sind Spiegelbilder voneinander und liefern jeweils 3. Das Produkt ist 13 × 3 × 3 = 117.</p>
+  <p><b>Wie sicher ist das?</b> Der Beweis wurde von einer KI gefunden und danach Schritt für Schritt vom Beweisprüfer Lean kontrolliert: die Formel, Propps Vermutung und Tongs Teilbarkeit. Lean hat nichts beanstandet. Zusätzlich stimmt die Formel mit direktem Nachzählen am Computer für alle Größen bis 17 überein. Ein Mensch vom Fach hat das Ergebnis noch nicht gesehen.</p>
+</section>
+</main>
+
+<script>
+const COUNTS=["1","2","5","20","117","1024","13357","259920","7539421","326177280","21040987113","2024032315968","290333133984905","62102074862600192","19808204598680574457","9421371079480456587520","6682097668647718038428569","7067102111711681259234263040"];
+const L=[1,1,1,2,3,8,19,76,263,1584,8199,73272,566401,7555072,87000289,1730799376,29728075177,881736342784];
+const S=[1,2,5,5,13,16,37,45,109,130,313,377,905,1088,2617,3145,7561,9090];
+const NS="http://www.w3.org/2000/svg";
+const fmt=s=>String(s).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+
+function rows(n){
+  const r=[];const up=[];
+  for(let j=1;2*n-4*j>0;j++) up.push([1+j,-n+3*j,n-1-j]);
+  up.reverse().forEach(t=>r.push(t));
+  r.push([1,-n,n-1]);r.push([0,-n,n-1]);
+  for(let j=1;2*n-4*j>0;j++) r.push([-j,-n+j,n-1-3*j]);
+  return r;
+}
+function cells(n){const c=[];rows(n).forEach(([y,a,b])=>{for(let x=a;x<=b;x++)c.push([x,y]);});return c;}
+const key=(x,y)=>x+","+y;
+
+// Start: alle Steine liegend (jede Reihe hat gerade Laenge), dann durch Drehen von 2x2-Bloecken mischen.
+function randomTiling(n){
+  const cs=cells(n);const p=new Map();
+  rows(n).forEach(([y,a,b])=>{for(let x=a;x<b;x+=2){p.set(key(x,y),key(x+1,y));p.set(key(x+1,y),key(x,y));}});
+  const steps=cs.length*600;
+  for(let t=0;t<steps;t++){
+    const [x,y]=cs[Math.floor(Math.random()*cs.length)];
+    const a=key(x,y),b=key(x+1,y),c=key(x,y+1),d=key(x+1,y+1);
+    if(!p.has(b)||!p.has(c)||!p.has(d))continue;
+    if(p.get(a)===b&&p.get(c)===d){p.set(a,c);p.set(c,a);p.set(b,d);p.set(d,b);}
+    else if(p.get(a)===c&&p.get(b)===d){p.set(a,b);p.set(b,a);p.set(c,d);p.set(d,c);}
+  }
+  return toDominoes(cs,p);
+}
+function toDominoes(cs,p){
+  const out=[];
+  cs.forEach(([x,y])=>{const q=p.get(key(x,y));if(q===key(x+1,y))out.push([x,y,true]);else if(q===key(x,y+1))out.push([x,y,false]);});
+  return out;
+}
+function allTilings(n){
+  const cs=cells(n);const inside=new Set(cs.map(([x,y])=>key(x,y)));
+  const used=new Set();const cur=[];const res=[];
+  function go(i){
+    while(i<cs.length&&used.has(key(cs[i][0],cs[i][1])))i++;
+    if(i===cs.length){res.push(cur.slice());return;}
+    const [x,y]=cs[i];const a=key(x,y);
+    const opts=[[x+1,y,true,x,y],[x,y-1,false,x,y-1]];
+    for(const [x2,y2,h,ox,oy] of opts){
+      const b=key(x2,y2);
+      if(inside.has(b)&&!used.has(b)){used.add(a);used.add(b);cur.push([ox,oy,h]);go(i+1);cur.pop();used.delete(a);used.delete(b);}
+    }
+  }
+  go(0);return res;
+}
+function draw(n,dominoes,width){
+  const rs=rows(n);
+  const xmin=-n,xmax=n-1,ymax=rs[0][0],ymin=rs[rs.length-1][0];
+  const W=xmax-xmin+1,H=ymax-ymin+1;
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox",`-0.1 -0.1 ${W+0.2} ${H+0.2}`);
+  svg.setAttribute("width",width);
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",dominoes?"Kissen der Größe "+n+" mit Dominosteinen":"Kissen der Größe "+n);
+  const add=(x,y,w,h,fill,rx)=>{const r=document.createElementNS(NS,"rect");
+    r.setAttribute("x",x-xmin+0.04);r.setAttribute("y",ymax-y+0.04);
+    r.setAttribute("width",w-0.08);r.setAttribute("height",h-0.08);r.setAttribute("rx",rx);
+    r.setAttribute("style","fill:var("+fill+")");svg.appendChild(r);};
+  if(!dominoes){cells(n).forEach(([x,y])=>add(x,y,1,1,"--cell",0.08));}
+  else dominoes.forEach(([x,y,h])=>{const par=((x+y)%2+2)%2;
+    if(h)add(x,y,2,1,par?"--h1":"--h2",0.18);else add(x,y+1,1,2,par?"--v1":"--v2",0.18);});
+  return svg;
+}
+
+// 2x2
+(function(){const box=document.getElementById("twobytwo");
+  box.appendChild(draw(1,[[-1,1,true],[-1,0,true]],120));
+  box.appendChild(draw(1,[[-1,0,false],[0,0,false]],120));})();
+
+// Hauptfigur
+let showStones=true,current=null;
+const sizeEl=document.getElementById("size");
+function renderMain(remix){
+  const n=+sizeEl.value;document.getElementById("sizeval").textContent=n;
+  if(remix||!current||current.n!==n)current={n,d:randomTiling(n)};
+  const host=document.getElementById("main");host.textContent="";
+  host.appendChild(draw(n,showStones?current.d:null,Math.min(680,60*2*n)));
+  document.getElementById("mainline").innerHTML="Belegungen: "+fmt(COUNTS[n])+" = <b>"+fmt(L[n])+"²</b> × "+fmt(S[n]);
+}
+sizeEl.addEventListener("input",()=>renderMain(false));
+document.getElementById("shuffle").addEventListener("click",()=>{showStones=true;document.getElementById("toggle").setAttribute("aria-pressed","true");renderMain(true);});
+document.getElementById("toggle").addEventListener("click",e=>{showStones=!showStones;e.currentTarget.setAttribute("aria-pressed",String(showStones));renderMain(false);});
+renderMain(true);
+
+// Galerie
+const btns=document.getElementById("allbtns");let galN=3;
+function renderGallery(){
+  const g=document.getElementById("gallery");g.textContent="";
+  const all=allTilings(galN);
+  all.forEach(d=>g.appendChild(draw(galN,d,"100%")));
+  document.getElementById("allcap").textContent="Kissen der Größe "+galN+": "+all.length+" Belegungen"+(galN>=3?" = "+L[galN]+"² × "+S[galN]:"")+".";
+  [...btns.children].forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===galN)));
+}
+[1,2,3,4].forEach(n=>{const b=document.createElement("button");b.type="button";b.dataset.n=n;b.textContent="Größe "+n;
+  b.addEventListener("click",()=>{galN=n;renderGallery();});btns.appendChild(b);});
+renderGallery();
+
+// Tabelle
+(function(){const tb=document.getElementById("tbody");
+  for(let n=1;n<COUNTS.length;n++){const tr=document.createElement("tr");
+    tr.innerHTML="<td>"+n+"</td><td>"+fmt(COUNTS[n])+"</td><td class='sq'>"+fmt(L[n])+"²</td><td>"+fmt(S[n])+"</td>";tb.appendChild(tr);}})();
+</script>
+</body>
+</html>
