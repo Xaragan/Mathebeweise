@@ -143,7 +143,46 @@ a{color:var(--accent)}
     <li><b>Was noch folgt:</b> Tongs Beobachtung zur Teilbarkeit, und eine feinere Zählung, die angibt, wie viele Belegungen genau eine bestimmte Zahl stehender Steine haben.</li>
   </ul>
   <p>Beispiel Größe 4: Der Ring hat 7 Plätze und 5 Dreiecke. Drei davon sind spiegelsymmetrisch und ergeben zusammen 13. Die beiden anderen sind Spiegelbilder voneinander und liefern jeweils 3. Das Produkt ist 13 × 3 × 3 = 117.</p>
-  <p><b>Wie sicher ist das?</b> Der Beweis wurde von einer KI gefunden und danach Schritt für Schritt vom Beweisprüfer Lean kontrolliert: die Formel, Propps Vermutung und Tongs Teilbarkeit. Lean hat nichts beanstandet. Zusätzlich stimmt die Formel mit direktem Nachzählen am Computer für alle Größen bis 17 überein. Ein Mensch vom Fach hat das Ergebnis noch nicht gesehen.</p>
+</section>
+
+<section>
+  <h2>Wie der Beweis funktioniert</h2>
+  <p>Der Beweis zählt die Belegungen nicht einzeln ab. Er zeigt in fünf Schritten, dass die Anzahl immer das Produkt der Dreieckszahlen sein muss.</p>
+  <ul>
+    <li><b>1. Aus Zählen wird Rechnen:</b> Der Physiker Pieter Kasteleyn hat in den 1960er-Jahren einen Trick gefunden. Man trägt in eine Tabelle ein, welche Kästchen benachbart sind, und berechnet aus ihr eine einzige Zahl: genau die Anzahl der Belegungen. Wir bauen zusätzlich einen Regler t ein, der jeden stehenden Stein mitzählt. Das Ergebnis ist dann ein Ausdruck, der von t abhängt; auf 1 gestellt, liefert er wieder die gewöhnliche Anzahl.</li>
+    <li><b>2. Die Nullstellen verraten alles:</b> Ein solcher Ausdruck ist im Wesentlichen festgelegt, sobald man alle Reglerstellungen kennt, bei denen er null ergibt. Der Beweis schreibt diese Stellen direkt hin, und zwar eine für jedes Dreieck auf dem Ring mit n + 3 Plätzen. Man zieht vom Mittelpunkt drei Pfeile zu den Ecken und legt sie aneinander; die Länge des Gesamtpfeils bestimmt die Stelle.</li>
+  </ul>
+  <div class="fig">
+    <svg viewBox="30 28 156 138" width="240" role="img" aria-label="Ring mit 7 Plätzen, ein Dreieck darauf, drei Pfeile vom Mittelpunkt zu seinen Ecken und ihr Summenpfeil">
+      <defs>
+        <marker id="pfeilV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--v1)"/></marker>
+        <marker id="pfeilA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+      </defs>
+      <circle cx="100" cy="100" r="60" style="fill:none;stroke:var(--line);stroke-width:1.5"/>
+      <polygon points="100,40 146.91,62.59 126.03,154.06" style="fill:var(--cell);stroke:var(--muted);stroke-width:1"/>
+      <g style="fill:var(--muted)">
+        <circle cx="158.50" cy="113.35" r="3.5"/><circle cx="73.97" cy="154.06" r="3.5"/>
+        <circle cx="41.50" cy="113.35" r="3.5"/><circle cx="53.09" cy="62.59" r="3.5"/>
+      </g>
+      <g style="stroke:var(--v1);stroke-width:2">
+        <line x1="100" y1="100" x2="100" y2="46" marker-end="url(#pfeilV)"/>
+        <line x1="100" y1="100" x2="142.22" y2="66.33" marker-end="url(#pfeilV)"/>
+        <line x1="100" y1="100" x2="123.43" y2="148.65" marker-end="url(#pfeilV)"/>
+      </g>
+      <line x1="100" y1="100" x2="172.94" y2="56.65" style="stroke:var(--accent);stroke-width:3.5" marker-end="url(#pfeilA)"/>
+      <g style="fill:var(--ink)">
+        <circle cx="100" cy="40" r="4.5"/><circle cx="146.91" cy="62.59" r="4.5"/><circle cx="126.03" cy="154.06" r="4.5"/>
+      </g>
+    </svg>
+    <p class="cap">Ring mit 7 Plätzen, also Kissen der Größe 4. Die blaugrünen Pfeile zeigen zu den Ecken eines Dreiecks, der orange Pfeil ist ihre Summe. Seine Länge legt die Nullstelle fest und damit auch die Zahl, die das Dreieck zum Produkt beiträgt. Hier ist es eine der beiden Dreien aus dem Beispiel oben.</p>
+  </div>
+  <ul>
+    <li><b>3. Eine Welle, die verschwindet:</b> Für jedes Dreieck gibt der Beweis ein Muster aus Zahlen auf den Kästchen an, das wie eine Welle über das Kissen läuft. Setzt man diese Welle in die Tabelle ein, kommt überall null heraus. Das zeigt, dass die Reglerstellung wirklich eine Nullstelle ist. Teilen sich mehrere Dreiecke dieselbe Stelle, liefern sie verschiedene Wellen, von denen sich keine aus den anderen zusammensetzen lässt. Die Stelle zählt entsprechend oft.</li>
+    <li><b>4. Mehr gibt es nicht:</b> Eine eigene Abzählung zeigt, dass keine Belegung mehr als eine bestimmte Zahl stehender Steine haben kann. Davon hängt ab, wie viele Nullstellen der Ausdruck höchstens haben kann, und die gefundenen schöpfen diese Zahl schon aus. Die Liste ist also vollständig. Steht der Regler auf null, bleibt genau eine Belegung übrig, nämlich die aus lauter liegenden Steinen; damit ist auch der letzte Vorfaktor bestimmt, und die Produktformel folgt.</li>
+    <li><b>5. Sortieren:</b> Dreiecke, die ihr eigenes Spiegelbild sind, ergeben zusammen die kleine Zahl. Alle anderen kommen in Spiegelpaaren mit gleicher Zahl, ihr Produkt ist also eine Quadratzahl. Für Tongs Teilbarkeit: Ist der große Ring ein Vielfaches des kleinen, steckt der kleine im großen, etwa der Ring mit 6 Plätzen als jeder zweite Platz des Rings mit 12. Jede Zahl des kleinen Kissens kommt dann im großen wieder vor, und so teilt 20 (Größe 3) die Zahl 326.177.280 (Größe 9).</li>
+  </ul>
+  <p><b>Wie sicher ist das?</b> Der Beweis wurde von einer KI gefunden. Danach hat der Beweisprüfer Lean ihn Zeile für Zeile kontrolliert, insgesamt rund 4.000 Zeilen. Lean ist ein Computerprogramm, das jeden einzelnen Schluss nachprüft und keine Lücke durchgehen lässt. Geprüft sind die Formel, Propps Vermutung und Tongs Teilbarkeit, und auch, dass das Kissen im Computer genau das Kissen aus der Fachliteratur ist. Lean hat nichts beanstandet. Zusätzlich stimmt die Formel mit direktem Nachzählen am Computer für alle Größen bis 17 überein. Ein Mensch vom Fach hat das Ergebnis noch nicht gesehen.</p>
+  <p>Der Beweis und alle Dateien sind öffentlich: <a href="https://github.com/Xaragan/Mathebeweise" target="_blank" rel="noopener">github.com/Xaragan/Mathebeweise</a>.</p>
 </section>
 </main>
 

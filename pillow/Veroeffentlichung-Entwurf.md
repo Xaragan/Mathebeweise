@@ -25,27 +25,45 @@ Wer das Ergebnis am besten einordnen kann:
 
 Die aktuellen Adressen stehen auf ihren Universitätsseiten. Eine kurze Nachricht an einen oder zwei von ihnen reicht.
 
-Inhalt der Nachricht (Englisch):
+Adresse von James Propp laut seiner Universitätsseite (https://faculty.uml.edu/jpropp/, gelesen am 11.12.2026):
+james_propp@uml.edu. Hanusas Queens-College-Seite war nicht erreichbar; seine Adresse bitte dort selbst nachsehen.
 
-> Subject: A product formula for domino tilings of Aztec pillows (Lean-verified)
+Nachricht (Englisch):
+
+> Subject: Aztec pillows: a product formula, with a Lean-verified proof of your Problem 13
 >
-> Dear Professor …,
+> Dear Professor Propp,
 >
-> I am a hobbyist, not a professional mathematician. Working with an AI system (Claude, by Anthropic), I obtained a
-> closed formula for the number of domino tilings of the Aztec pillow AP_n, which answers Problem 13 of your 1999
-> list / proves Conjecture 5.6 of Hanusa's paper, and also proves Forest Tong's divisibility conjecture:
+> I am a hobbyist, not a professional mathematician. Working with an AI system (Claude, by Anthropic), I obtained
+> a closed formula for the number of domino tilings of the Aztec pillow AP_n. I am writing to ask whether it is
+> known, and whether you would be willing to have a look.
 >
-> With N = n + 3 and ζ = e^{2πi/N}, the generating function by number of vertical dominoes is
-> Z_n(t) = ∏ (1 + t² |ζ^a + ζ^b + ζ^c|²), the product over 3-subsets {a, b, c} of Z_N up to rotation.
+> Statement. Let N = n + 3 and z = exp(2*pi*i/N). Let Z_n(t) be the sum of t^(number of vertical dominoes) over
+> all domino tilings of AP_n. Then Z_n(t) = product of (1 + t^2 |z^a + z^b + z^c|^2), taken over the 3-element
+> subsets {a, b, c} of Z/N up to rotation.
 >
-> The proof (explicit kernel vectors of a Kasteleyn matrix, a degree bound, and a Galois argument for the square
-> part) was found and written by the AI under my direction. It is fully formalised in Lean 4 with Mathlib and
-> checked by Lean; the statements, the definition of the region and a written proof are at
-> https://github.com/Xaragan/Mathebeweise .
+> Consequences: (1) #AP_n = s_n * l_n^2 with s_n = A112835 (Problem 13 of "Enumeration of Matchings: Problems and
+> Progress"; Conjecture 5.6 in Hanusa's paper). (2) Forest Tong's divisibility conjecture: if (m+3) | (n+3), then
+> #AP_m | #AP_n (Problem 29 in Tri Lai's 2021 survey).
 >
-> I have not found the formula or a proof in the literature, but I may well have missed something. I would be
-> grateful if you could tell me whether this is known, and whether the statement in the repository is the
-> conjecture you had in mind.
+> Proof idea. Z_n(t) is the determinant of a Kasteleyn-type matrix. For every 3-subset there is an explicit kernel
+> vector (a geometric progression across rows times a three-term exponential sum along rows), which gives all
+> roots with the right multiplicities; a column-by-column count of vertical dominoes bounds the degree.
+>
+> Verification. The whole argument is formalised in Lean 4 with Mathlib (about 4,000 lines, no sorry, standard
+> axioms only), including a proof that the formal region is the one defined in Hanusa's paper and that the tiling
+> counts for n = 1..7 agree with A112833. The formula also reproduces the OEIS values for every n I compared
+> (up to n = 22).
+>
+> Everything is public: https://github.com/Xaragan/Mathebeweise
+> The README states the three theorems; pillow/Proof.md is the written proof.
+>
+> Disclosure. The proof was found, written and formalised by the AI under my direction; my own contribution was
+> choosing the problem and steering the work. No human expert has checked it yet. I searched the literature and
+> found neither the formula nor a proof, but I may well have missed something.
+>
+> I would be grateful for any comment, in particular whether this is new and whether the formal statement matches
+> the conjecture you had in mind.
 >
 > Kind regards,
 > David Ihle

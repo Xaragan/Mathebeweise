@@ -80,4 +80,5 @@ Nachtrag 11.12.2026: Satz 3 (Tongs Teilbarkeit) ist jetzt auch in Lean: `Pillow.
 - Literatur: Hanusa arXiv:math/0512060 (Conjecture 5.6), Tong arXiv:1406.0669, Lai arXiv:2109.01466 (Problem 29);
   kein Beweis gefunden. OEIS A112833 hat eine b-Datei bis n = 100; Formel verglichen bis n = 22.
 - Neubau von null (`rm -rf .lake/build; lake build`): 18310 Jobs, ok. Axiome unverändert.
-- NICHT `leanchecker` ohne Vorsicht starten: der Lauf über das Projekt belegte 114 GB Speicher und wurde abgebrochen.
+- `leanchecker` nur modulweise starten (`lake env leanchecker Mathebeweise.Pillow.<Modul>`, je ca. 7 GB, 20 s): so bestehen alle
+  18 Pillow-Module. Ohne Argument oder mit mehreren Modulen belegte der Lauf über 100 GB und wurde abgebrochen.

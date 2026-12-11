@@ -105,7 +105,7 @@ Split the board into the diagonal lines `j − i = d`. A diagonal edge stays on 
 - Lean `v4.36.0`, Mathlib `v4.36.0`.
 - `#print axioms` for `A403080.A403080_conjecture`, `Pillow.product_formula`, `Pillow.propp` and `Pillow.tong` reports only `propext`, `Classical.choice`, `Quot.sound`.
 - No `sorry`, no additional axioms, no `native_decide`.
-- `lake env leanchecker Mathebeweise.A403080.Main` passes.
+- `lake env leanchecker Mathebeweise.A403080.Main` passes, and so does `lake env leanchecker Mathebeweise.Pillow.<Module>` for each of the 18 modules in `Mathebeweise/Pillow/` (run one module at a time; about 7 GB of memory each).
 
 To rebuild:
 
