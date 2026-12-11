@@ -327,7 +327,8 @@ gerade `1/2`. Mit `r = n + h − 1` folgt Satz B. ∎
 
 Unabhängiges Gutachten mit eigenen Skripten: Ordner `review-exakt/` (Satz A exakt in 262 Fällen `q ≤ 15`; die lokalen
 Aussagen Lemma 4.2, Lemma 5.1, (3.1), (6.1) in 96 Fällen über `Q` und 2040 Fällen über `F_p`; Lemma 7.1 und 7.2;
-Satz B bis `q = 15`). Keine Abweichung.
+Satz B bis `q = 15`; `review-exakt/oeis_cmp.py` vergleicht `s` und `l` mit allen OEIS-Termen, darunter die 109 Terme
+von `l`). Keine Abweichung.
 
 Skripte in diesem Ordner:
 

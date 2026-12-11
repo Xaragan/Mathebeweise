@@ -1,6 +1,6 @@
 # Ungerade Kissen: „Quadrat mal kleine Zahl“ für alle ungeraden Stufenlängen
 
-Stand: 11.12.2026. Mit KI-Hilfe (Claude) gefunden. Noch nicht in Lean formalisiert, noch von keinem Menschen geprüft.
+Stand: 11.12.2026. Mit KI-Hilfe (Claude) gefunden. In Lean 4 formalisiert (siehe Bemerkung in Abschnitt 6), noch von keinem Menschen geprüft.
 Numerisch geprüft für `q = 3, 5, 7, 9` (Skripte am Ende).
 
 ## 1. Aussage
@@ -223,8 +223,7 @@ schwächeren Schranke `2 · 16^{n+h−1}`. `QPillow/Small.lean` beweist 16 Werte
   `s = 25` von seinem `s = 100` ab.
 - Unabhängige Gegenprüfung (eigener Code in `review-q/`, auch Kerne über `F_p[x]/((x−μ₀)^k)` und über `C`): kein Fehler
   in der Sache gefunden; die Anmerkungen sind eingearbeitet.
-- Offen: Hanusas Aussage über den Grenzwert der Quotienten von `s`. Sie wäre jetzt eine Frage über das Wachstum von
-  `|g_{n,q}(i)|`, also über eine Familie von `(n+h) × (n+h−1)`-Bandmatrizen.
+- Hanusas Aussage über den Grenzwert der Quotienten von `s` ist in der Fortsetzung `q-Kissen-Hanusa-exakt.md` bewiesen (Satz B).
 
 ## 8. Numerische Prüfung
 

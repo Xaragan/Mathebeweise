@@ -91,7 +91,7 @@ theorem QPillow.hanusa_limit_even (h : ℕ) (hh : 2 ≤ h) :
       ((sChi h (2 * j + h - 1) : ℝ) * (sChi h (2 * j + h + 1) : ℝ))) atTop (𝓝 2)
 ```
 
-Where to look: `Mathebeweise/QPillow/` (`XMain.lean`: Theorem A; `LLimit.lean`: Theorem B; `XValues.lean`: 40 values of `s` against the OEIS; `Small.lean`: 16 values of `#AP^q_n`; `Sharp.lean`: an earlier, weaker decomposition). Written proofs (in German): [`pillow/q-Kissen-Beweis.md`](pillow/q-Kissen-Beweis.md) and [`pillow/q-Kissen-Hanusa-exakt.md`](pillow/q-Kissen-Hanusa-exakt.md); Section 9 of the latter maps every statement to its Lean theorem.
+Where to look: `Mathebeweise/QPillow/` (`XMain.lean`: Theorem A; `LLimit.lean`: Theorem B; `XValues.lean`: 40 values of `s` against the OEIS; `Small.lean`: 16 values of `#AP^q_n`; `Sharp.lean`: an earlier, weaker decomposition). Written proofs: [`pillow/OddPillows-Proof-1.md`](pillow/OddPillows-Proof-1.md) (structure theorem) and [`pillow/OddPillows-Proof-2.md`](pillow/OddPillows-Proof-2.md) (Theorems A and B; its Section 9 maps every statement to its Lean theorem). These are English translations of the German originals [`pillow/q-Kissen-Beweis.md`](pillow/q-Kissen-Beweis.md) and [`pillow/q-Kissen-Hanusa-exakt.md`](pillow/q-Kissen-Hanusa-exakt.md).
 
 Status: Lean checks everything (`#print axioms`: only `propext`, `Classical.choice`, `Quot.sound`; see `pillow/audit/AxQ.lean`). Hanusa does not define `l`, `s`, `a`, `b`; the theorems are about `s = |χ_r(i)|²`, and that these are his numbers is checked on the published terms only (40 of them inside Lean). A search for an earlier proof has not been done beyond the sources named above. No human expert has reviewed the argument yet.
 
