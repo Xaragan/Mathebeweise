@@ -4,3 +4,8 @@ import Mathebeweise.Pillow.Propp
 import Mathebeweise.Pillow.Tong
 import Mathebeweise.Pillow.Shape
 import Mathebeweise.Pillow.SmallValues
+import Mathebeweise.QPillow.Hanusa
+import Mathebeweise.QPillow.Small
+import Mathebeweise.QPillow.XMain
+import Mathebeweise.QPillow.LLimit
+import Mathebeweise.QPillow.XValues

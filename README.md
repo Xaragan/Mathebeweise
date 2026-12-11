@@ -62,6 +62,39 @@ theorem Pillow.tong (m n : ℕ) (h : (m + 3) ∣ (n + 3)) : numTilings m ∣ num
 - Novelty: Propp's 2015 status list and Lai's 2021 survey list both problems as open, and a search of arXiv and the web on 11 December 2026 found neither a proof nor the product formula. Google Scholar, MathSciNet and zbMATH were not searched.
 - No human expert has reviewed the argument yet. Comments are welcome via GitHub issues.
 
+## Odd pillows (Hanusa's conjecture): `#AP^q_n = l² · s`, and the limit of the small numbers
+
+For odd `q = 2h − 1` the *`q`-pillow* `AP^q_n` is built like the Aztec pillow, with each further row starting `q` squares further right (`q = 1`: Aztec diamond, `q = 3`: Aztec pillow). Hanusa (Conjecture 6.1 in [arXiv:math/0512060](https://arxiv.org/abs/math/0512060)) conjectured that `#AP^q_n = l² · s` with a "small" number `s`, that the quotients of consecutive `s` have a limit behaviour with the constant `2`, and that `l` divides both `a` and `b` in a representation `#AP^q_n = a² + b²`. He gives `l` and `s` only as tables (OEIS A112834–A112844).
+
+Let `r = n + h − 1` and let `B(μ)` be the `(r+1) × r` matrix with rows `m' ∈ {−r, −r+2, …, r}`, columns `m ∈ {−r+1, …, r−1}`, entry `1` if `|m − m'| = 1` and `μ` if `|m − m'| = q`. On the vectors with `Γ(−m) = πΓ(m)`, `π = (−1)^{r+1}`, `B` is square; let `χ_r(μ)` be the determinant of that block. Let `D₊`, `D₋` be the Kasteleyn determinants on the functions symmetric / antisymmetric under the half-turn, and `D_π` the one with sign `π`.
+
+**Theorem A.** `D_π(μ) = L(μ) · χ_r(μ)` with `L ∈ Z[μ]` even. Hence, with `l = |L(i)| ∈ N` and `s = |χ_r(i)|²`:
+
+> `#AP^q_n = l² · s`, `#AP^q_n = a² + b²` with `a + bi = D_π(i)`, `l | a`, `l | b`, `s` is a sum of two squares, and `s ≤ 4^{⌈r/2⌉}`.
+
+This `s` agrees with all published terms of A112835, A112838, A112841, A112844 (`q = 3, 5, 7, 9`), and `l` with A112834, A112837, A112840, A112843.
+
+**Theorem B.** For `q ≥ 3`: `s_n² / (s_{n−1} s_{n+1}) → 2` along `n + h` even and `→ 1/2` along `n + h` odd, and `s_{n+2}/s_n → ρ_q > 1` (`ρ_q = ∏ |w_j|²` over the roots of `i + w^{h−1} + w^h + i·w^{2h−1}` outside the unit circle; `ρ_3 = 2.8900536…`, `ρ_5 = 3.0821372…`). So Hanusa's quotient has the limit `2` for `q ≡ 1 (mod 4)` and `1/2` for `q ≡ 3 (mod 4)`.
+
+```lean
+theorem QPillow.exact_thm (h n : ℕ) (hh : 1 ≤ h) (hn : 1 ≤ n) (m : ℕ) (q p : Fin m → Cell)
+    (hq : Enum (Qup h n) q) (hp : Enum (Pup h n) p) :
+    ∃ L : ℤ[X], Matrix.det (Matrix.of fun i j => wtPi h n (q i) (p j)) = L * chi h n ∧
+      L.comp (-X) = L
+
+theorem QPillow.hanusa_exact (h n : ℕ) (hh : 1 ≤ h) (hn : 1 ≤ n) :
+    ∃ l a b c d : ℕ, numTilings h n = l ^ 2 * sChi h n ∧ numTilings h n = a ^ 2 + b ^ 2 ∧
+      l ∣ a ∧ l ∣ b ∧ sChi h n = c ^ 2 + d ^ 2 ∧ sChi h n ≤ 4 ^ ((n + h) / 2)
+
+theorem QPillow.hanusa_limit_even (h : ℕ) (hh : 2 ≤ h) :
+    Tendsto (fun j : ℕ => ((sChi h (2 * j + h) : ℝ)) ^ 2 /
+      ((sChi h (2 * j + h - 1) : ℝ) * (sChi h (2 * j + h + 1) : ℝ))) atTop (𝓝 2)
+```
+
+Where to look: `Mathebeweise/QPillow/` (`XMain.lean`: Theorem A; `LLimit.lean`: Theorem B; `XValues.lean`: 40 values of `s` against the OEIS; `Small.lean`: 16 values of `#AP^q_n`; `Sharp.lean`: an earlier, weaker decomposition). Written proofs (in German): [`pillow/q-Kissen-Beweis.md`](pillow/q-Kissen-Beweis.md) and [`pillow/q-Kissen-Hanusa-exakt.md`](pillow/q-Kissen-Hanusa-exakt.md); Section 9 of the latter maps every statement to its Lean theorem.
+
+Status: Lean checks everything (`#print axioms`: only `propext`, `Classical.choice`, `Quot.sound`; see `pillow/audit/AxQ.lean`). Hanusa does not define `l`, `s`, `a`, `b`; the theorems are about `s = |χ_r(i)|²`, and that these are his numbers is checked on the published terms only (40 of them inside Lean). A search for an earlier proof has not been done beyond the sources named above. No human expert has reviewed the argument yet.
+
 ## A403080: perfect matchings with the maximum number of diagonal edges
 
 **Theorem.** Take the `2n × 2n` grid graph and add the diagonal edges from `(i, j)` to `(i+1, j+1)`.

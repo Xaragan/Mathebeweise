@@ -1,0 +1,1 @@
+mode=modp cases=2040 failures=0 stats={'both': 34, 'chi': 798, 'mult>1': 932, 'V-1': 798, 'nonsemisimple': 155}
